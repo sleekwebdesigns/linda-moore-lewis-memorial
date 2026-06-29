@@ -1,0 +1,8 @@
+# Family-internal working notes — never publish these
+CLAUDE.md
+README.md
+
+# Local/editor cruft
+.DS_Store
+*.bak
+assets/
