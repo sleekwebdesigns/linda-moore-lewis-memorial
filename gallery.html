@@ -56,6 +56,33 @@
   .lb-close:focus-visible,.lb-nav:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(240,213,154,.7)}
   @media(max-width:520px){.lb-nav{width:44px;height:44px;font-size:1.6rem}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lb{transition:none}}
+
+  /* ---------- SLIDESHOW (cinema mode) ---------- */
+  .sw-launch{display:inline-block;margin:1.3rem .4rem 0;font-family:"EB Garamond",serif;font-size:1rem;color:#241a2d;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border:0;border-radius:999px;padding:.6rem 1.6rem;cursor:pointer;transition:filter .2s,transform .2s;box-shadow:0 10px 24px -14px rgba(46,34,56,.6)}
+  .sw-launch:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .sw{position:fixed;inset:0;z-index:200;display:none;background:#0c0810;overflow:hidden;cursor:pointer}
+  .sw.open{display:block}
+  .sw-layer{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+  .sw-layer.show{opacity:1}
+  .sw-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(30px) brightness(.4);transform:scale(1.15)}
+  .sw-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .sw.kb .sw-layer.show .sw-photo{animation:swkb 7.5s ease-out forwards}
+  @keyframes swkb{from{transform:scale(1.015)}to{transform:scale(1.11)}}
+  .sw-progress{position:absolute;top:0;left:0;height:3px;background:var(--gold);width:0;z-index:6}
+  .sw-ui{position:absolute;inset:0;z-index:5;transition:opacity .4s ease}
+  .sw.idle .sw-ui{opacity:0}
+  .sw-btn{position:absolute;background:rgba(12,8,16,.5);border:1px solid rgba(240,213,154,.7);color:var(--gold-soft);cursor:pointer;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;transition:background .2s,transform .2s}
+  .sw-btn:hover{background:rgba(12,8,16,.85)}
+  .sw-close{top:clamp(.8rem,3vw,1.5rem);right:clamp(.8rem,3vw,1.5rem);width:48px;height:48px;font-size:1.7rem}
+  .sw-nav{top:50%;transform:translateY(-50%);width:56px;height:56px;font-size:2rem}
+  .sw-prev{left:clamp(.5rem,2vw,1.3rem)}.sw-next{right:clamp(.5rem,2vw,1.3rem)}
+  .sw-nav:hover{transform:translateY(-50%) scale(1.07)}
+  .sw-toggle{bottom:clamp(1rem,4vw,2rem);left:50%;transform:translateX(-50%);width:60px;height:60px;font-size:1.4rem}
+  .sw-toggle:hover{transform:translateX(-50%) scale(1.06)}
+  .sw-count{position:absolute;bottom:clamp(1.5rem,4vw,2.4rem);right:clamp(1rem,4vw,2rem);z-index:6;font-family:"EB Garamond",serif;color:var(--gold-soft);font-size:.95rem;letter-spacing:.05em}
+  .sw-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(240,213,154,.7)}
+  @media(max-width:520px){.sw-nav{width:46px;height:46px;font-size:1.6rem}.sw-toggle{width:54px;height:54px}}
+  @media (prefers-reduced-motion:reduce){.sw-layer{transition:opacity .25s ease}.sw.kb .sw-layer.show .sw-photo{animation:none}}
 </style>
 </head>
 <body>
@@ -70,6 +97,7 @@
     <h1>Her Life in Photos</h1>
     <p class="sub">Every birthday, cookout, graduation and quiet ordinary day &mdash; a celebration of Linda&rsquo;s life, in the moments she shared.</p>
     <a class="backlink" href="index.html">&lsaquo;&nbsp; Back to the memorial</a>
+    <button class="sw-launch" id="swLaunch" type="button">&#9654;&nbsp; Play slideshow</button>
   </header>
 
   <main class="g-wrap">
@@ -383,6 +411,19 @@
     <a class="backlink" href="index.html">&lsaquo;&nbsp; Back to the memorial</a>
   </footer>
 
+  <div class="sw" id="slideshow" role="dialog" aria-modal="true" aria-label="Photo slideshow" aria-hidden="true">
+    <div class="sw-progress" id="swProgress"></div>
+    <div class="sw-layer" id="swA"><div class="sw-bg"></div><img class="sw-photo" alt=""></div>
+    <div class="sw-layer" id="swB"><div class="sw-bg"></div><img class="sw-photo" alt=""></div>
+    <div class="sw-ui" id="swUi">
+      <button class="sw-btn sw-close" id="swClose" type="button" aria-label="Close slideshow">&times;</button>
+      <button class="sw-btn sw-nav sw-prev" id="swPrev" type="button" aria-label="Previous photo">&lsaquo;</button>
+      <button class="sw-btn sw-nav sw-next" id="swNext" type="button" aria-label="Next photo">&rsaquo;</button>
+      <button class="sw-btn sw-toggle" id="swToggle" type="button" aria-label="Pause or play">&#10074;&#10074;</button>
+      <span class="sw-count" id="swCount"></span>
+    </div>
+  </div>
+
   <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
     <span class="lb-count" id="lbCount"></span>
     <button class="lb-close" id="lbClose" type="button" aria-label="Close photo">&times;</button>
@@ -407,6 +448,45 @@
   document.getElementById('lbNext').addEventListener('click',function(){show(idx+1);});
   lb.addEventListener('click',function(e){if(e.target===lb)close();});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(idx-1);else if(e.key==='ArrowRight')show(idx+1);});
+})();
+</script>
+<script>
+(function(){
+  var sw=document.getElementById('slideshow'); if(!sw) return;
+  var imgs=[].slice.call(document.querySelectorAll('#grid figure img')).map(function(im){return im.getAttribute('src');});
+  if(!imgs.length) return;
+  var layers=[document.getElementById('swA'),document.getElementById('swB')];
+  var photos=layers.map(function(l){return l.querySelector('.sw-photo');});
+  var bgs=layers.map(function(l){return l.querySelector('.sw-bg');});
+  var progress=document.getElementById('swProgress'),
+      countEl=document.getElementById('swCount'),
+      toggle=document.getElementById('swToggle');
+  var DUR=6000, idx=0, cur=0, playing=false, timer=null, raf=null, startTs=0, idleTimer=null;
+  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches) sw.classList.add('kb');
+
+  function preload(i){var im=new Image();im.src=imgs[(i+imgs.length)%imgs.length];}
+  function setLayer(n,src){photos[n].src=src;bgs[n].style.backgroundImage='url("'+src+'")';}
+  function tick(){var p=Math.min(1,(performance.now()-startTs)/DUR);progress.style.width=(p*100)+'%';if(playing)raf=requestAnimationFrame(tick);}
+  function restart(){clearTimeout(timer);cancelAnimationFrame(raf);if(!playing){return;}startTs=performance.now();progress.style.width='0';timer=setTimeout(function(){go(idx+1);},DUR);raf=requestAnimationFrame(tick);}
+  function go(i){i=(i+imgs.length)%imgs.length;idx=i;var nx=1-cur;setLayer(nx,imgs[i]);layers[nx].classList.add('show');layers[cur].classList.remove('show');cur=nx;countEl.textContent=(i+1)+' / '+imgs.length;preload(i+1);preload(i-1);restart();}
+  function play(){playing=true;toggle.innerHTML='&#10074;&#10074;';toggle.setAttribute('aria-label','Pause');restart();resetIdle();}
+  function pause(){playing=false;clearTimeout(timer);cancelAnimationFrame(raf);toggle.innerHTML='&#9654;';toggle.setAttribute('aria-label','Play');sw.classList.remove('idle');}
+  function resetIdle(){sw.classList.remove('idle');clearTimeout(idleTimer);idleTimer=setTimeout(function(){if(playing)sw.classList.add('idle');},3200);}
+  function open(start){idx=start||0;cur=0;setLayer(0,imgs[idx]);layers[0].classList.add('show');layers[1].classList.remove('show');countEl.textContent=(idx+1)+' / '+imgs.length;sw.classList.add('open');sw.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(sw.requestFullscreen){sw.requestFullscreen().catch(function(){});}preload(idx+1);play();}
+  function close(){pause();sw.classList.remove('open');sw.setAttribute('aria-hidden','true');document.body.style.overflow='';if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}}
+
+  document.getElementById('swLaunch').addEventListener('click',function(){open(0);});
+  document.getElementById('swClose').addEventListener('click',function(e){e.stopPropagation();close();});
+  document.getElementById('swPrev').addEventListener('click',function(e){e.stopPropagation();go(idx-1);resetIdle();});
+  document.getElementById('swNext').addEventListener('click',function(e){e.stopPropagation();go(idx+1);resetIdle();});
+  toggle.addEventListener('click',function(e){e.stopPropagation();playing?pause():play();});
+  sw.addEventListener('mousemove',resetIdle);
+  sw.addEventListener('click',function(e){if(e.target.closest('.sw-btn'))return;playing?pause():play();});
+  var tx=0,ty=0;
+  sw.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;resetIdle();},{passive:true});
+  sw.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){if(dx<0)go(idx+1);else go(idx-1);resetIdle();}});
+  document.addEventListener('keydown',function(e){if(!sw.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(idx+1);else if(e.key==='ArrowLeft')go(idx-1);else if(e.key===' '){e.preventDefault();playing?pause():play();}resetIdle();});
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&sw.classList.contains('open')){/* exited native FS: overlay remains full-viewport */}});
 })();
 </script>
 </body>
