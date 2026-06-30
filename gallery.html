@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Her Life in Photos &mdash; Linda Moore-Lewis</title>
+<meta name="description" content="A photo gallery celebrating the life of Linda Moore-Lewis (1962&ndash;2024).">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2e2238">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23241a2d'/%3E%3Cpath%20d='M8%2040c12-2%2019-10%2026-19%204-5%208-9%2015-10-2%204-3%207-3%2010%206-3%2013-4%2020-2-6%201-11%205-14%2010-5%206-11%2011-19%2013%205%201%2010%201%2014-1-4%205-9%208-15%208-8%200-15-5-20-12l-4%201%200-3z'%20fill='%23e0b15c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --heather:#b6a4c9;--mist:#e9e1f0;--plum:#2e2238;--plum-deep:#241a2d;
+    --gold:#e0b15c;--gold-soft:#f0d59a;--ivory:#fbf7f1;--ink:#322840;--ink-soft:#5b4f6b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"EB Garamond",Georgia,serif;color:var(--ink);background:linear-gradient(180deg,#ece4f2 0%,#e2d5ee 100%);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+  header.g-head{text-align:center;padding:clamp(3rem,8vw,5.5rem) 1.5rem 1rem;background:radial-gradient(120% 90% at 50% 0%, #cdbfdc 0%, var(--heather) 55%, #9c87b3 100%)}
+  .doves{display:flex;align-items:center;justify-content:center;gap:1.1rem;margin-bottom:1.2rem}
+  .doves svg{width:42px;height:auto;fill:var(--gold);opacity:.92}
+  .doves .r{transform:scaleX(-1)}
+  .doves .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+  .eyebrow{font-family:"EB Garamond",serif;text-transform:uppercase;letter-spacing:.42em;font-size:.72rem;color:#7a5a2e}
+  header.g-head h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.2rem,7vw,3.4rem);color:#fff;margin:.5rem 0 .3rem;text-shadow:0 2px 18px rgba(46,34,56,.28)}
+  header.g-head p.sub{font-style:italic;color:#4d3a5e;font-size:clamp(1rem,3vw,1.2rem);max-width:40ch;margin:0 auto}
+  .backlink{display:inline-block;margin-top:1.3rem;font-family:"EB Garamond",serif;font-size:1rem;color:#3a2b49;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-radius:999px;padding:.55rem 1.4rem;text-decoration:none;transition:filter .2s,transform .2s}
+  .backlink:hover{filter:brightness(1.05);transform:translateY(-1px)}
+
+  .g-wrap{padding:clamp(2rem,5vw,3.5rem) 1.2rem 1rem}
+  .grid{max-width:1200px;margin:0 auto;column-count:4;column-gap:14px}
+  .grid figure{break-inside:avoid;margin:0 0 14px}
+  .grid img{width:100%;display:block;border-radius:10px;border:3px solid #fff;box-shadow:0 14px 28px -18px rgba(46,34,56,.55);cursor:zoom-in;background:#d9cce6;min-height:40px}
+  @media(max-width:1000px){.grid{column-count:3}}
+  @media(max-width:680px){.grid{column-count:2;column-gap:10px}.grid figure{margin-bottom:10px}}
+
+  footer{text-align:center;padding:2.6rem 1.5rem 3.4rem;color:#6a5a7c}
+  footer .forever{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:#5a466d;margin-bottom:.4rem}
+  footer .fdates{font-size:.95rem;letter-spacing:.04em;margin-bottom:1.3rem}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(28,18,38,.94);padding:clamp(1rem,4vw,3rem);opacity:0;transition:opacity .3s ease}
+  .lb.open{display:flex;opacity:1}
+  .lb img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:12px;border:4px solid #fff;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)}
+  .lb-count{position:absolute;top:clamp(.8rem,3vw,1.4rem);left:50%;transform:translateX(-50%);font-family:"EB Garamond",serif;color:var(--gold-soft);font-size:.95rem;letter-spacing:.05em}
+  .lb-close,.lb-nav{position:absolute;background:rgba(22,14,30,.55);border:1px solid rgba(240,213,154,.7);color:var(--gold-soft);cursor:pointer;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;line-height:1}
+  .lb-close{top:clamp(.8rem,3vw,1.6rem);right:clamp(.8rem,3vw,1.6rem);width:48px;height:48px;font-size:1.7rem}
+  .lb-nav{top:50%;transform:translateY(-50%);width:54px;height:54px;font-size:2rem}
+  .lb-prev{left:clamp(.5rem,2vw,1.4rem)}.lb-next{right:clamp(.5rem,2vw,1.4rem)}
+  .lb-close:hover,.lb-nav:hover{background:rgba(22,14,30,.85)}
+  .lb-nav:hover{transform:translateY(-50%) scale(1.07)}
+  .lb-close:focus-visible,.lb-nav:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(240,213,154,.7)}
+  @media(max-width:520px){.lb-nav{width:44px;height:44px;font-size:1.6rem}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lb{transition:none}}
+</style>
+</head>
+<body>
+
+  <header class="g-head">
+    <div class="doves">
+      <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 30c10-2 16-8 22-16 3-4 7-8 13-9-2 3-3 6-3 9 5-3 11-4 17-2-5 1-9 4-12 8-4 5-9 9-16 11 4 1 8 1 12-1-3 4-8 6-13 6-7 0-13-4-17-10l-3 1 0-3z"/></svg>
+      <span class="dot"></span>
+      <svg class="r" viewBox="0 0 64 40" aria-hidden="true"><path d="M2 30c10-2 16-8 22-16 3-4 7-8 13-9-2 3-3 6-3 9 5-3 11-4 17-2-5 1-9 4-12 8-4 5-9 9-16 11 4 1 8 1 12-1-3 4-8 6-13 6-7 0-13-4-17-10l-3 1 0-3z"/></svg>
+    </div>
+    <p class="eyebrow">A Life Full of Love</p>
+    <h1>Her Life in Photos</h1>
+    <p class="sub">Every birthday, cookout, graduation and quiet ordinary day &mdash; a celebration of Linda&rsquo;s life, in the moments she shared.</p>
+    <a class="backlink" href="index.html">&lsaquo;&nbsp; Back to the memorial</a>
+  </header>
+
+  <main class="g-wrap">
+    <div class="grid" id="grid">
+      <figure><img loading="eager" decoding="async" src="photos/img-001.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="eager" decoding="async" src="photos/img-002.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="eager" decoding="async" src="photos/img-003.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="eager" decoding="async" src="photos/img-004.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="eager" decoding="async" src="photos/img-005.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="eager" decoding="async" src="photos/img-006.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-007.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-008.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-009.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-010.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-011.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-012.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-013.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-014.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-015.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-016.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-017.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-018.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-019.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-020.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-021.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-022.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-023.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-024.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-025.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-026.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-027.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-028.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-029.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-030.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-031.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-032.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-033.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-034.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-035.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-036.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-037.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-038.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-039.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-040.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-041.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-042.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-043.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-044.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-045.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-046.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-047.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-048.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-049.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-050.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-051.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-052.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-053.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-054.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-055.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-056.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-057.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-058.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-059.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-060.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-061.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-062.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-063.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-064.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-065.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-066.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-067.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-068.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-069.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-070.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-071.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-072.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-073.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-074.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-075.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-076.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-077.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-078.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-079.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-080.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-081.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-082.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-083.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-084.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-085.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-086.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-087.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-088.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-089.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-090.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-091.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-092.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-093.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-094.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-095.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-096.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-097.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-098.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-099.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-100.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-101.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-102.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-103.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-104.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-105.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-106.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-107.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-108.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-109.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-110.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-111.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-112.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-113.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-114.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-115.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-116.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-117.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-118.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-119.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-120.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-121.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-122.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-123.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-124.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-125.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-126.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-127.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-128.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-129.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-130.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-131.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-132.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-133.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-134.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-135.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-136.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-137.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-138.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-139.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-140.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-141.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-142.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-143.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-144.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-145.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-146.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-147.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-148.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-149.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-150.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-151.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-152.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-153.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-154.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-155.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-156.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-157.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-158.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-159.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-160.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-161.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-162.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-163.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-164.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-165.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-166.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-167.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-168.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-169.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-170.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-171.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-172.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-173.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-174.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-175.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-176.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-177.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-178.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-179.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-180.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-181.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-182.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-183.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-184.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-185.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-186.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-187.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-188.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-189.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-190.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-191.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-192.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-193.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-194.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-195.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-196.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-197.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-198.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-199.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-200.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-201.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-202.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-203.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-204.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-205.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-206.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-207.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-208.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-209.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-210.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-211.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-212.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-213.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-214.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-215.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-216.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-217.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-218.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-219.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-220.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-221.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-222.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-223.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-224.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-225.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-226.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-227.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-228.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-229.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-230.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-231.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-232.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-233.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-234.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-235.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-236.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-237.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-238.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-239.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-240.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-241.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-242.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-243.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-244.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-245.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-246.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-247.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-248.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-249.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-250.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-251.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-252.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-253.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-254.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-255.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-256.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-257.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-258.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-259.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-260.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-261.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-262.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-263.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-264.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-265.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-266.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-267.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-268.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-269.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-270.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-271.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-272.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-273.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-274.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-275.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-276.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-277.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-278.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-279.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-280.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-281.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-282.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-283.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-284.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-285.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-286.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-287.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-288.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-289.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-290.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-291.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-292.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-293.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-294.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-295.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-296.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-297.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-298.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-299.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/img-300.jpg" alt="A moment from Linda’s Celebration of Life"></figure>
+    </div>
+  </main>
+
+  <footer>
+    <p class="forever">Forever in our hearts</p>
+    <p class="fdates">Linda Moore-Lewis &nbsp;&middot;&nbsp; 1962 &ndash; 2024</p>
+    <a class="backlink" href="index.html">&lsaquo;&nbsp; Back to the memorial</a>
+  </footer>
+
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close photo">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">&rsaquo;</button>
+  </div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),
+      lbCount=document.getElementById('lbCount'),
+      imgs=[].slice.call(document.querySelectorAll('#grid figure img'));
+  if(!lb||!imgs.length)return;
+  var idx=0,lastFocus=null;
+  function show(i){idx=(i+imgs.length)%imgs.length;var im=imgs[idx];lbImg.src=im.currentSrc||im.src;lbImg.alt=im.alt||'';lbCount.textContent=(idx+1)+' / '+imgs.length;}
+  function open(i){lastFocus=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('lbClose').focus();}
+  function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';lbImg.src='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+  imgs.forEach(function(im,i){im.setAttribute('tabindex','0');im.setAttribute('role','button');im.addEventListener('click',function(){open(i);});im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i);}});});
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',function(){show(idx-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){show(idx+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(idx-1);else if(e.key==='ArrowRight')show(idx+1);});
+})();
+</script>
+</body>
+</html>

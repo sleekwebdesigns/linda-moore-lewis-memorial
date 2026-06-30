@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+# Keep the family photo gallery out of search engines
+Disallow: /gallery.html
+Disallow: /photos/
